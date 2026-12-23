@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-typewriter: "Special Elite", "JetBrains Mono", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-noir-950: #050912;
+  --color-noir-900: #080e1c;
+  --color-noir-850: #0d1527;
+  --color-noir-800: #121c33;
+  --color-noir-700: #1a2744;
+  --color-amber-gold: #f5b942;
+  --color-cyan-clue: #38bdf8;
+  --color-crimson-thread: #ef4444;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #060a14;
+  --gold: #f5b942;
+  --cyan: #38bdf8;
+  --crimson: #ef4444;
+  --emerald: #10b981;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(245, 185, 66, 0.08), transparent 38%),
+    radial-gradient(circle at 82% 88%, rgba(56, 189, 248, 0.08), transparent 42%),
+    radial-gradient(circle at 50% 50%, #0d1527 0%, #060a14 78%);
+  overflow-x: hidden;
+}
+
+/* Classroom Projector Mode scales up typography & contrast */
+.projector-mode {
+  font-size: 112%;
+}
+
+.projector-mode .projector-text-lg {
+  font-size: 1.35rem;
+  line-height: 1.65;
+}
+
+.projector-mode .projector-text-xl {
+  font-size: 1.85rem;
+  line-height: 1.45;
+}
+
+.projector-mode .projector-hide {
+  display: none !important;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-typewriter {
+  font-family: var(--font-typewriter);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Subtle corkboard / noir grid texture */
+.noir-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+/* Aged classified paper texture */
+.classified-paper {
+  background:
+    linear-gradient(180deg, rgba(250, 241, 214, 0.96) 0%, rgba(235, 222, 186, 0.96) 100%);
+  color: #1f2430;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(120, 88, 36, 0.28),
+    inset 0 0 40px rgba(146, 108, 48, 0.14);
+}
+
+/* Dark evidence folder glass */
+.evidence-panel {
+  background: linear-gradient(160deg, rgba(17, 25, 45, 0.92), rgba(9, 14, 28, 0.95));
+  border: 1px solid rgba(245, 185, 66, 0.22);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+.evidence-panel-cyan {
+  background: linear-gradient(160deg, rgba(13, 25, 44, 0.92), rgba(8, 14, 28, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(56, 189, 248, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+/* Rubber stamp look */
+.stamp-badge {
+  font-family: var(--font-typewriter);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border-width: 2px;
+  border-style: solid;
+  transform: rotate(-4deg);
+  display: inline-block;
+}
+
+/* Custom glowing button */
+.btn-gold {
+  background: linear-gradient(135deg, #f5b942 0%, #d99116 100%);
+  color: #0b0f1a;
+  font-weight: 800;
+  box-shadow: 0 8px 26px rgba(245, 185, 66, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 34px rgba(245, 185, 66, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  filter: brightness(1.06);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+.btn-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-cyan {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(14, 116, 144, 0.35));
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  color: #e0f2fe;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-cyan:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(14, 116, 144, 0.5));
+  box-shadow: 0 8px 26px rgba(56, 189, 248, 0.28);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(245, 185, 66, 0.45);
+}
+
+/* Dust particles */
+@keyframes floatDust {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-110px) translateX(28px);
+    opacity: 0;
+  }
+}
+
+.dust-particle {
+  animation: floatDust linear infinite;
+}
+
+/* Subtle scanline on security terminal */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(56, 189, 248, 0.04) 4px
+  );
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060a14;
+}
+::-webkit-scrollbar-thumb {
+  background: #273452;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f5b942;
+}
+
+/* Clean Certificate Printing */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.4in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-certificate {
+    display: block !important;
+    position: static !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
